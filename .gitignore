@@ -1,0 +1,9 @@
+vendor/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+backend/email_config.php
+__pycache__/
+.DS_Store

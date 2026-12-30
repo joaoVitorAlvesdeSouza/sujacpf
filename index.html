@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SujaCPF.com | Aqui sujamos de verdade!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0756c9;
+            color: white;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background: #063fc9;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        .logo span {
+            color: #ffc12e;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ffc12e;
+        }
+
+        /* BANNER */
+
+        .hero {
+            min-height: 430px;
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background:
+                radial-gradient(circle at 90% 20%, #3979ff, transparent 35%),
+                linear-gradient(120deg, #0619ce, #0877e9);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "✿ ✿ ✿ ✿ ✿ ✿";
+            position: absolute;
+            right: -20px;
+            top: 0;
+            font-size: 75px;
+            line-height: 1.2;
+            letter-spacing: 5px;
+            color: #ffbd29;
+            opacity: 0.9;
+            width: 160px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 82px);
+            font-weight: 1000;
+            letter-spacing: -5px;
+            line-height: 0.95;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #ffbd29;
+        }
+
+        .hero p {
+            color: #ffdf78;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 15px;
+        }
+
+        .mascote {
+            font-size: 155px;
+            margin-right: 80px;
+            z-index: 1;
+            filter: drop-shadow(0 12px 10px #001b6955);
+        }
+
+        /* SEÇÕES */
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .sobre {
+            background: #0873d9;
+        }
+
+        .sobre h2,
+        .cadastro h2,
+        .funciona h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .sobre p {
+            max-width: 750px;
+            line-height: 1.7;
+            color: #e0efff;
+        }
+
+        /* FORMULÁRIO */
+
+        .cadastro {
+            background: #0756c9;
+            text-align: center;
+        }
+
+        .form-box {
+            max-width: 480px;
+            margin: 30px auto 0;
+            padding: 35px;
+            background: #ffffff;
+            color: #123c80;
+            border-radius: 15px;
+            box-shadow: 0 12px 35px #002c703d;
+            text-align: left;
+        }
+
+        .form-box label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        .form-box input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #dce7f5;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-box input:focus {
+            border-color: #0873d9;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #ffbd29;
+            color: #173c78;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #f5a900;
+            transform: translateY(-2px);
+        }
+
+        /* JANELA DE CONFIRMAÇÃO */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            inset: 0;
+            background: #001b6980;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-conteudo {
+            background: white;
+            color: #123c80;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 35px #002c7055;
+        }
+
+        .modal-conteudo h2 {
+            margin-bottom: 15px;
+        }
+
+        .modal-conteudo p {
+            line-height: 1.5;
+        }
+
+        /* COMO FUNCIONA */
+
+        .funciona {
+            background: #0646ad;
+            text-align: center;
+        }
+
+        .passos {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .passo {
+            background: #ffffff;
+            color: #17417c;
+            padding: 30px 22px;
+            border-radius: 12px;
+            width: 220px;
+        }
+
+        .passo .numero {
+            font-size: 35px;
+            font-weight: 900;
+            color: #f4ae17;
+            margin-bottom: 12px;
+        }
+
+        .passo p {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background: #032e78;
+            padding: 35px 8%;
+            text-align: center;
+            color: #b9d6ff;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #ffbd29;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                text-align: center;
+                flex-direction: column;
+                padding: 65px 6%;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+
+            .mascote {
+                margin: 35px 0 0;
+                font-size: 110px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+
+            .form-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">suja<span>CPF</span>.com</div>
+
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#cadastro">Cadastro</a>
+            <a href="#funciona">Como funciona</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>suja<span>CPF</span>.com</h1>
+                <p>AQUI SUJAMOS DE VERDADE!</p>
+            </div>
+        </div>
+
+        <section class="sobre" id="sobre">
+            <h2>Quem somos nós?</h2>
+
+            <p>
+                Nós somos uma empresa movida por sonhos e guiada pelo compromisso com você.
+                Desde o início, nossa missão sempre foi clara: sujar o seu CPF.
+                O que fomos no passado nos moldou, e o que seremos no futuro continuará sendo construído junto com você.
+                Afinal, acima de tudo, você é o centro de tudo o que fazemos.
+            </p>
+        </section>
+
+        <section class="cadastro" id="cadastro">
+            <h2>Para sujar seu CPF</h2>
+
+            <p>Preencha nosso formulário!</p>
+
+            <div class="form-box">
+
+                <form id="formulario"
+                      action="backend/cadastrar.php"
+                      method="POST">
+
+                    <label for="nome">
+                        Informe seu CPF:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Seu CPF"
+                        required
+                    >
+
+                    <label for="email">
+                        Informe um e-mail:
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="exemplo@email.com"
+                        required
+                    >
+
+                    <button type="submit">
+                        ENVIAR
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <section class="funciona" id="funciona">
+
+            <h2>Como funciona?</h2>
+
+            <div class="passos">
+
+                <div class="passo">
+                    <div class="numero">01</div>
+                    <h3>Primeiro passo</h3>
+                    <p>coloque seus dados</p>
+                </div>
+
+                <div class="passo">
+                    <div class="numero">02</div>
+                    <h3>Segundo passo</h3>
+                    <p>Espere ate 3 dias.</p>
+                </div>
+
+                <div class="passo">
+                    <div class="numero">03</div>
+                    <h3>Terceiro passo</h3>
+                    <p>seu cpf esta sujo!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="logo">suja<span>CPF</span>.com</div>
+
+        <p>sujamos de verdade</p>
+
+        <p>© 2026 SujaCPF.com -</p>
+    </footer>
+
+    <!-- JANELA DE CONFIRMAÇÃO -->
+
+    <div class="modal" id="modal">
+        <div class="modal-conteudo">
+            <h2 id="titulo-modal">Cadastro realizado!</h2>
+
+            <p id="texto-modal">
+                Seus dados foram salvos com sucesso!
+            </p>
+
+            <button type="button" onclick="fecharModal()">
+                FECHAR
+            </button>
+        </div>
+    </div>
+
+    <!-- INTEGRAÇÃO COM O BACKEND -->
+
+    <script>
+        const formulario = document.getElementById("formulario");
+        const modal = document.getElementById("modal");
+        const titulo = document.getElementById("titulo-modal");
+        const texto = document.getElementById("texto-modal");
+
+        formulario.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            try {
+                const resposta = await fetch(formulario.action, {
+                    method: "POST",
+                    body: new FormData(formulario)
+                });
+
+                const mensagem = await resposta.text();
+
+                if (!resposta.ok) {
+                    throw new Error(mensagem);
+                }
+
+                titulo.textContent = "Cadastro realizado!";
+                texto.textContent = "Seus dados foram salvos com sucesso!";
+
+                formulario.reset();
+
+            } catch (erro) {
+                titulo.textContent = "Ops!";
+                texto.textContent = erro.message || "Não foi possível realizar o cadastro.";
+            }
+
+            modal.style.display = "flex";
+        });
+
+        function fecharModal() {
+            modal.style.display = "none";
+        }
+
+        modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+                fecharModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
